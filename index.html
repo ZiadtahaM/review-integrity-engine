@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>review-integrity-engine</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:48px 24px}
+h1{font-size:2rem;margin:0 0 8px}
+.desc{color:#9da7b3;font-size:1.1rem;margin:0 0 8px}
+.forknote{background:#1c2129;border:1px solid #30363d;border-radius:8px;padding:10px 14px;color:#9da7b3;font-size:.9rem;margin:16px 0}
+.forknote a{color:#6ea8fe}
+article{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:24px 28px;margin-top:20px}
+article h1,article h2,article h3{margin-top:1.2em}
+article a{color:#6ea8fe}
+article img{max-width:100%}
+article pre{background:#0d1117;padding:12px;border-radius:8px;overflow-x:auto}
+article code{background:#1c2129;padding:2px 6px;border-radius:4px;font-size:.9em}
+article pre code{background:none;padding:0}
+footer{margin-top:28px;font-size:.95rem}
+footer a{color:#6ea8fe;text-decoration:none;border:1px solid #30363d;border-radius:8px;padding:10px 16px;display:inline-block}
+</style></head><body><main>
+<h1>review-integrity-engine</h1>
+<p class="desc">Classifier for computer-generated product reviews (Jupyter Notebook)</p>
+
+<article><h1>Review Integrity Engine: Automated Fraud Classification</h1>
+<h2>Business Value Proposition</h2>
+<p>In e-commerce, consumer trust is the primary currency. Fraudulent, computer-generated (CG) reviews actively degrade that trust, impacting conversion rates and brand reputation.</p>
+<p>The <strong>Review Integrity Engine</strong> is a specialized NLP solution designed to automate the detection of synthetic content. By deploying this system, organizations can:</p>
+<ul>
+<li><strong>Restore Data Integrity:</strong> Automatically filter out mass-generated, non-human content.</li>
+<li><strong>Protect Brand Equity:</strong> Ensure that displayed reviews represent genuine customer experiences.</li>
+<li><strong>Scale Moderation:</strong> Replace manual, labor-intensive review filtering with high-speed automated classification.</li>
+</ul>
+<hr>
+<h2>Visualizing the Process</h2>
+<p><a target="_blank" rel="noopener noreferrer" href="images/review-integrity-pipeline.png"><img src="images/review-integrity-pipeline.png" alt="Review Integrity Pipeline" style="max-width: 100%;"></a><br>
+<a target="_blank" rel="noopener noreferrer" href="images/ui-screenshot.png"><img src="images/ui-screenshot.png" alt="Review Integrity Interface" style="max-width: 100%;"></a></p>
+<p>The system processes raw, unstructured text through a refined classification pipeline, outputting a high-confidence determination of content authenticity in milliseconds.</p>
+<hr>
+<h2>Technical Architecture</h2>
+<p><em>For technical stakeholders, this section details the underlying engineering decisions.</em></p>
+<ul>
+<li><strong>The Pipeline:</strong> We employ a modular TF-IDF vectorization strategy, ensuring feature mapping consistency between training and production. This mitigates data drift and ensures reliable inference performance.</li>
+<li><strong>The Classifier:</strong> The engine utilizes a Logistic Regression model. This was selected for its high interpretability—crucial for auditing classification decisions—and its proven efficiency on high-dimensional sparse textual data.</li>
+<li><strong>Inference Latency:</strong> The application architecture is decoupled, allowing the core analysis engine to be ported to web-based or API-driven environments without refactoring the model logic.</li>
+</ul>
+<h2>Performance Metrics</h2>
+<ul>
+<li><strong>F1-Score:</strong> 0.88 (demonstrating high precision/recall balance).</li>
+<li><strong>Inference Latency:</strong> &lt; 5ms per review.</li>
+</ul>
+<h2>Deployment</h2>
+<ul>
+<li><code class="notranslate">train_and_save.py</code>: The production training pipeline for model updates.</li>
+<li><code class="notranslate">app.py</code>: The lightweight, event-driven inference interface.</li>
+</ul></article>
+<footer><a href="https://github.com/ZiadtahaM/review-integrity-engine">View on GitHub</a></footer>
+</main></body></html>
